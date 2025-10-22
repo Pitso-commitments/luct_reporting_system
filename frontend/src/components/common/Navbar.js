@@ -32,7 +32,7 @@ const Navbar = () => {
     <nav className="navbar navbar-expand-lg navbar-dark bg-primary">
       <div className="container">
         <Link className="navbar-brand" to="/">
-          🎓 LUCT Reporting System
+           LUCT Reporting System
         </Link>
         
         <button 

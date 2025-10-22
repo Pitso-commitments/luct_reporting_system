@@ -17,17 +17,17 @@ const LecturerRatings = () => {
     const fetchLecturerRatings = async () => {
         try {
             setLoading(true);
-            console.log('📊 Fetching ratings for lecturer:', user.id);
+            console.log(' Fetching ratings for lecturer:', user.id);
             
             // Use the existing endpoint
             const response = await ratingAPI.getLecturerRatings(user.id);
-            console.log('✅ Lecturer ratings:', response.data);
+            console.log(' Lecturer ratings:', response.data);
             
             setRatings(response.data || []);
             calculateStats(response.data || []);
             
         } catch (error) {
-            console.error('❌ Error fetching lecturer ratings:', error);
+            console.error(' Error fetching lecturer ratings:', error);
             alert('Failed to load your ratings. Please try again.');
         } finally {
             setLoading(false);
@@ -73,7 +73,7 @@ const LecturerRatings = () => {
                         key={star}
                         className={`h5 ${star <= rating ? 'text-warning' : 'text-muted'}`}
                     >
-                        ⭐
+                        
                     </span>
                 ))}
             </div>
@@ -93,13 +93,13 @@ const LecturerRatings = () => {
             <div className="row">
                 <div className="col-12">
                     <div className="d-flex justify-content-between align-items-center mb-4">
-                        <h2>⭐ Student Feedback & Ratings</h2>
+                        <h2> Student Feedback & Ratings</h2>
                         <button 
                             className="btn btn-primary"
                             onClick={fetchLecturerRatings}
                             disabled={loading}
                         >
-                            🔄 Refresh
+                             Refresh
                         </button>
                     </div>
 
@@ -140,7 +140,7 @@ const LecturerRatings = () => {
                     {ratings.length > 0 && (
                         <div className="card mb-4">
                             <div className="card-header">
-                                <h5 className="mb-0">📊 Rating Distribution</h5>
+                                <h5 className="mb-0"> Rating Distribution</h5>
                             </div>
                             <div className="card-body">
                                 <div className="row">
@@ -149,7 +149,7 @@ const LecturerRatings = () => {
                                             <div className="text-center">
                                                 <div className="h4 mb-1">
                                                     {[...Array(stars)].map((_, i) => (
-                                                        <span key={i} className="text-warning">⭐</span>
+                                                        <span key={i} className="text-warning"></span>
                                                     ))}
                                                 </div>
                                                 <div className="h5">{stats.ratingDistribution[stars] || 0}</div>
@@ -201,7 +201,7 @@ const LecturerRatings = () => {
                         <div className="card">
                             <div className="card-header">
                                 <h5 className="mb-0">
-                                    📝 Student Feedback 
+                                     Student Feedback 
                                     <span className="badge bg-primary ms-2">{filteredRatings.length}</span>
                                 </h5>
                             </div>
@@ -223,7 +223,7 @@ const LecturerRatings = () => {
                                                 
                                                 {rating.comment && (
                                                     <div className="mb-2">
-                                                        <strong>💬 Student Comment:</strong>
+                                                        <strong> Student Comment:</strong>
                                                         <p className="mb-0 mt-1 p-3 bg-light rounded">
                                                             "{rating.comment}"
                                                         </p>
@@ -231,9 +231,9 @@ const LecturerRatings = () => {
                                                 )}
 
                                                 <div className="text-muted small">
-                                                    <strong>👨‍🎓 Student:</strong> {rating.student_name} • 
-                                                    <strong> 📅 Date:</strong> {new Date(rating.created_at).toLocaleDateString()} • 
-                                                    <strong> ⏰ Time:</strong> {new Date(rating.created_at).toLocaleTimeString()}
+                                                    <strong> Student:</strong> {rating.student_name} • 
+                                                    <strong>  Date:</strong> {new Date(rating.created_at).toLocaleDateString()} • 
+                                                    <strong>  Time:</strong> {new Date(rating.created_at).toLocaleTimeString()}
                                                 </div>
                                             </div>
                                             <div className="col-md-4">
@@ -241,13 +241,13 @@ const LecturerRatings = () => {
                                                     <div className="card-body">
                                                         <h6 className="card-title">Course Information</h6>
                                                         <p className="mb-1">
-                                                            <strong>📚 Course:</strong> {rating.course_name}
+                                                            <strong> Course:</strong> {rating.course_name}
                                                         </p>
                                                         <p className="mb-1">
-                                                            <strong>🔢 Code:</strong> {rating.course_code}
+                                                            <strong> Code:</strong> {rating.course_code}
                                                         </p>
                                                         <p className="mb-0">
-                                                            <strong>📖 Topic:</strong> {rating.topic_taught}
+                                                            <strong> Topic:</strong> {rating.topic_taught}
                                                         </p>
                                                     </div>
                                                 </div>
@@ -260,17 +260,17 @@ const LecturerRatings = () => {
                     ) : ratings.length === 0 ? (
                         <div className="text-center py-5">
                             <div className="alert alert-info">
-                                <h5>📊 No Ratings Yet</h5>
+                                <h5> No Ratings Yet</h5>
                                 <p className="mb-3">
                                     You haven't received any ratings from students yet.
                                 </p>
                                 <div className="mt-3">
                                     <p><strong>Tips to get ratings:</strong></p>
                                     <ul className="list-unstyled">
-                                        <li>✅ Encourage students to rate your lectures</li>
-                                        <li>✅ Submit detailed and timely reports</li>
-                                        <li>✅ Engage students during lectures</li>
-                                        <li>✅ Provide clear learning outcomes</li>
+                                        <li> Encourage students to rate your lectures</li>
+                                        <li> Submit detailed and timely reports</li>
+                                        <li>Engage students during lectures</li>
+                                        <li> Provide clear learning outcomes</li>
                                     </ul>
                                 </div>
                             </div>

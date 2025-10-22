@@ -16,7 +16,7 @@ const StudentDashboard = () => {
                         <div className="card-body">
                             <div className="row align-items-center">
                                 <div className="col-md-8">
-                                    <h2 className="mb-1">🎓 Student Dashboard</h2>
+                                    <h2 className="mb-1"> Student Dashboard</h2>
                                     <p className="text-muted mb-0">
                                         Enroll in courses, view attendance, rate lectures, and manage your classes
                                     </p>
@@ -39,7 +39,7 @@ const StudentDashboard = () => {
                                         className={`nav-link ${activeTab === 'enroll' ? 'active' : ''}`}
                                         onClick={() => setActiveTab('enroll')}
                                     >
-                                        📚 Enroll in Courses
+                                         Enroll in Courses
                                     </button>
                                 </li>
                                 <li className="nav-item">
@@ -47,7 +47,7 @@ const StudentDashboard = () => {
                                         className={`nav-link ${activeTab === 'attendance' ? 'active' : ''}`}
                                         onClick={() => setActiveTab('attendance')}
                                     >
-                                        📊 My Attendance
+                                         My Attendance
                                     </button>
                                 </li>
                                 <li className="nav-item">
@@ -63,7 +63,7 @@ const StudentDashboard = () => {
                                         className={`nav-link ${activeTab === 'courses' ? 'active' : ''}`}
                                         onClick={() => setActiveTab('courses')}
                                     >
-                                        🎓 My Courses
+                                         My Courses
                                     </button>
                                 </li>
                             </ul>

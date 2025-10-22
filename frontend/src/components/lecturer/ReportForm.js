@@ -90,7 +90,7 @@ const ReportForm = () => {
         setErrors({});
 
         if (!validateForm()) {
-            setMessage('❌ Please fix the errors above before submitting.');
+            setMessage(' Please fix the errors above before submitting.');
             return;
         }
 
@@ -108,9 +108,9 @@ const ReportForm = () => {
 
             const response = await reportAPI.create(reportData);
             
-            console.log('✅ Report submission response:', response.data);
+            console.log(' Report submission response:', response.data);
 
-            setMessage('✅ Report submitted successfully!');
+            setMessage(' Report submitted successfully!');
             
             // Reset form but keep faculty and date
             setFormData({
@@ -135,14 +135,14 @@ const ReportForm = () => {
             }, 5000);
 
         } catch (error) {
-            console.error('❌ Error submitting report:', error);
+            console.error(' Error submitting report:', error);
             
             const errorMessage = error.response?.data?.error || 
                                error.response?.data?.details || 
                                error.message || 
                                'Failed to submit report. Please try again.';
             
-            setMessage(`❌ ${errorMessage}`);
+            setMessage(` ${errorMessage}`);
 
             // Set field-specific errors if available
             if (error.response?.data?.errors) {
@@ -167,12 +167,12 @@ const ReportForm = () => {
                 <div className="col-md-10">
                     <div className="card">
                         <div className="card-header bg-primary text-white">
-                            <h4 className="mb-0">📝 Create Lecture Report</h4>
+                            <h4 className="mb-0"> Create Lecture Report</h4>
                             <small>Fill in all the lecture details below</small>
                         </div>
                         <div className="card-body">
                             {message && (
-                                <div className={`alert ${message.includes('✅') ? 'alert-success' : 'alert-danger'}`}>
+                                <div className={`alert ${message.includes('') ? 'alert-success' : 'alert-danger'}`}>
                                     {message}
                                 </div>
                             )}
@@ -181,11 +181,11 @@ const ReportForm = () => {
                                 <div className="row">
                                     {/* Basic Information Column */}
                                     <div className="col-md-6">
-                                        <h5 className="text-primary mb-3">📋 Basic Information</h5>
+                                        <h5 className="text-primary mb-3"> Basic Information</h5>
                                         
                                         <div className="mb-3">
                                             <label className="form-label">
-                                                <strong>🏛️ Faculty Name *</strong>
+                                                <strong> Faculty Name *</strong>
                                             </label>
                                             <input
                                                 type="text"
@@ -223,7 +223,7 @@ const ReportForm = () => {
 
                                         <div className="mb-3">
                                             <label className="form-label">
-                                                <strong>📚 Course Name *</strong>
+                                                <strong> Course Name *</strong>
                                             </label>
                                             <input
                                                 type="text"
@@ -242,7 +242,7 @@ const ReportForm = () => {
 
                                         <div className="mb-3">
                                             <label className="form-label">
-                                                <strong>🔢 Course Code *</strong>
+                                                <strong> Course Code *</strong>
                                             </label>
                                             <input
                                                 type="text"
@@ -261,7 +261,7 @@ const ReportForm = () => {
 
                                         <div className="mb-3">
                                             <label className="form-label">
-                                                <strong>📅 Week of Reporting *</strong>
+                                                <strong> Week of Reporting *</strong>
                                             </label>
                                             <input
                                                 type="text"
@@ -283,7 +283,7 @@ const ReportForm = () => {
 
                                         <div className="mb-3">
                                             <label className="form-label">
-                                                <strong>🗓️ Date of Lecture *</strong>
+                                                <strong> Date of Lecture *</strong>
                                             </label>
                                             <input
                                                 type="date"
@@ -302,11 +302,11 @@ const ReportForm = () => {
 
                                     {/* Attendance & Details Column */}
                                     <div className="col-md-6">
-                                        <h5 className="text-primary mb-3">📊 Attendance & Details</h5>
+                                        <h5 className="text-primary mb-3"> Attendance & Details</h5>
                                         
                                         <div className="mb-3">
                                             <label className="form-label">
-                                                <strong>👨‍🎓 Actual Students Present *</strong>
+                                                <strong> Actual Students Present *</strong>
                                             </label>
                                             <input
                                                 type="number"
@@ -326,7 +326,7 @@ const ReportForm = () => {
 
                                         <div className="mb-3">
                                             <label className="form-label">
-                                                <strong>📋 Total Registered Students *</strong>
+                                                <strong> Total Registered Students *</strong>
                                             </label>
                                             <input
                                                 type="number"
@@ -346,7 +346,7 @@ const ReportForm = () => {
 
                                         <div className="mb-3">
                                             <label className="form-label">
-                                                <strong>🏢 Venue of Class *</strong>
+                                                <strong> Venue of Class *</strong>
                                             </label>
                                             <input
                                                 type="text"
@@ -365,7 +365,7 @@ const ReportForm = () => {
 
                                         <div className="mb-3">
                                             <label className="form-label">
-                                                <strong>⏰ Scheduled Lecture Time *</strong>
+                                                <strong> Scheduled Lecture Time *</strong>
                                             </label>
                                             <input
                                                 type="text"
@@ -390,11 +390,11 @@ const ReportForm = () => {
                                 {/* Teaching Content */}
                                 <div className="row mt-4">
                                     <div className="col-12">
-                                        <h5 className="text-primary mb-3">📖 Teaching Content</h5>
+                                        <h5 className="text-primary mb-3"> Teaching Content</h5>
                                         
                                         <div className="mb-3">
                                             <label className="form-label">
-                                                <strong>📝 Topic Taught *</strong>
+                                                <strong> Topic Taught *</strong>
                                             </label>
                                             <textarea
                                                 className={`form-control ${errors.topic_taught ? 'is-invalid' : ''}`}
@@ -413,7 +413,7 @@ const ReportForm = () => {
 
                                         <div className="mb-3">
                                             <label className="form-label">
-                                                <strong>🎯 Learning Outcomes *</strong>
+                                                <strong> Learning Outcomes *</strong>
                                             </label>
                                             <textarea
                                                 className={`form-control ${errors.learning_outcomes ? 'is-invalid' : ''}`}
@@ -432,7 +432,7 @@ const ReportForm = () => {
 
                                         <div className="mb-3">
                                             <label className="form-label">
-                                                <strong>💡 Lecturer's Recommendations</strong>
+                                                <strong> Lecturer's Recommendations</strong>
                                             </label>
                                             <textarea
                                                 className="form-control"
@@ -462,7 +462,7 @@ const ReportForm = () => {
                                                         Submitting Report...
                                                     </>
                                                 ) : (
-                                                    '📤 Submit Lecture Report'
+                                                    ' Submit Lecture Report'
                                                 )}
                                             </button>
                                         </div>

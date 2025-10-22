@@ -16,11 +16,11 @@ const MyReports = () => {
         try {
             setLoading(true);
             setError('');
-            console.log('📋 Fetching lecturer reports...');
+            console.log(' Fetching lecturer reports...');
             
             const response = await reportAPI.getMyReports();
-            console.log('✅ Reports API Response:', response);
-            console.log('✅ Reports Data:', response.data);
+            console.log(' Reports API Response:', response);
+            console.log(' Reports Data:', response.data);
             
             // Handle different response structures
             let reportsData = [];
@@ -38,21 +38,21 @@ const MyReports = () => {
                 // Case 4: Our expected structure
                 reportsData = response.data.reports;
             } else {
-                console.warn('⚠️ Unexpected response structure:', response.data);
+                console.warn(' Unexpected response structure:', response.data);
                 reportsData = [];
             }
 
             // Ensure reportsData is an array
             if (!Array.isArray(reportsData)) {
-                console.error('❌ reportsData is not an array:', reportsData);
+                console.error(' reportsData is not an array:', reportsData);
                 reportsData = [];
             }
 
-            console.log('📊 Processed reports:', reportsData);
+            console.log(' Processed reports:', reportsData);
             setReports(reportsData);
 
         } catch (error) {
-            console.error('❌ Error fetching reports:', error);
+            console.error(' Error fetching reports:', error);
             setError('Failed to load reports. Please try again.');
         } finally {
             setLoading(false);
@@ -100,7 +100,7 @@ const MyReports = () => {
                 <div className="col-12">
                     <div className="d-flex justify-content-between align-items-center mb-4">
                         <div>
-                            <h4>📋 My Lecture Reports</h4>
+                            <h4> My Lecture Reports</h4>
                             <p className="text-muted mb-0">
                                 View and manage all your submitted lecture reports
                             </p>
@@ -110,7 +110,7 @@ const MyReports = () => {
                             onClick={fetchMyReports}
                             disabled={loading}
                         >
-                            🔄 Refresh
+                             Refresh
                         </button>
                     </div>
 
@@ -137,7 +137,7 @@ const MyReports = () => {
                                     value={searchTerm}
                                     onChange={(e) => setSearchTerm(e.target.value)}
                                 />
-                                <span className="input-group-text">🔍</span>
+                                <span className="input-group-text"></span>
                             </div>
                         </div>
                         <div className="col-md-6">
@@ -197,10 +197,10 @@ const MyReports = () => {
                                         <div className="card-body">
                                             <div className="row">
                                                 <div className="col-md-6">
-                                                    <p><strong>📚 Topic:</strong> {report?.topic_taught || 'No Topic'}</p>
-                                                    <p><strong>🎯 Learning Outcomes:</strong> {report?.learning_outcomes || 'No Outcomes'}</p>
+                                                    <p><strong> Topic:</strong> {report?.topic_taught || 'No Topic'}</p>
+                                                    <p><strong> Learning Outcomes:</strong> {report?.learning_outcomes || 'No Outcomes'}</p>
                                                     {report?.lecturer_recommendations && (
-                                                        <p><strong>💡 Recommendations:</strong> {report.lecturer_recommendations}</p>
+                                                        <p><strong> Recommendations:</strong> {report.lecturer_recommendations}</p>
                                                     )}
                                                 </div>
                                                 <div className="col-md-6">
@@ -225,15 +225,15 @@ const MyReports = () => {
                                                             </div>
                                                         </div>
                                                     </div>
-                                                    <p><strong>🏛️ Faculty:</strong> {report?.faculty_name || 'No Faculty'}</p>
-                                                    <p><strong>👨‍🏫 Lecturer:</strong> {report?.lecturer_name || 'No Lecturer'}</p>
+                                                    <p><strong> Faculty:</strong> {report?.faculty_name || 'No Faculty'}</p>
+                                                    <p><strong> Lecturer:</strong> {report?.lecturer_name || 'No Lecturer'}</p>
                                                 </div>
                                             </div>
 
                                             {/* PRL Feedback Section */}
                                             {report?.prl_feedback && (
                                                 <div className="alert alert-info mt-3">
-                                                    <strong>💬 PRL Feedback:</strong> {report.prl_feedback}
+                                                    <strong> PRL Feedback:</strong> {report.prl_feedback}
                                                 </div>
                                             )}
 
@@ -241,7 +241,7 @@ const MyReports = () => {
                                             {!report?.prl_feedback && (
                                                 <div className="alert alert-light mt-3">
                                                     <small className="text-muted">
-                                                        ⏳ Waiting for PRL feedback...
+                                                         Waiting for PRL feedback...
                                                     </small>
                                                 </div>
                                             )}
@@ -260,7 +260,7 @@ const MyReports = () => {
                     ) : Array.isArray(reports) && reports.length === 0 ? (
                         <div className="text-center py-5">
                             <div className="alert alert-info">
-                                <h5>📝 No Reports Yet</h5>
+                                <h5> No Reports Yet</h5>
                                 <p className="mb-3">You haven't submitted any lecture reports yet.</p>
                                 <button 
                                     className="btn btn-primary"
@@ -284,7 +284,7 @@ const MyReports = () => {
                     {/* Debug Info - Always show for now to help debugging */}
                     <div className="card mt-4 border-warning">
                         <div className="card-header bg-warning text-dark">
-                            <h6 className="mb-0">🛠️ Debug Information</h6>
+                            <h6 className="mb-0"> Debug Information</h6>
                         </div>
                         <div className="card-body">
                             <small>

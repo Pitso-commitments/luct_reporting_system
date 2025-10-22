@@ -6,7 +6,7 @@ const ManageCourses = ({ courses, onCoursesUpdate }) => {
             <div className="d-flex justify-content-between align-items-center mb-4">
                 <h4>Courses in Your Stream</h4>
                 <button className="btn btn-primary" onClick={onCoursesUpdate}>
-                    🔄 Refresh
+                     Refresh
                 </button>
             </div>
             
@@ -19,15 +19,15 @@ const ManageCourses = ({ courses, onCoursesUpdate }) => {
                                     <h5 className="mb-0">{course.course_name} ({course.course_code})</h5>
                                 </div>
                                 <div className="card-body">
-                                    <p><strong>🏛️ Faculty:</strong> {course.faculty}</p>
-                                    <p><strong>📊 Stream:</strong> {course.stream}</p>
-                                    <p><strong>👨‍🏫 Assigned Lecturer:</strong> 
+                                    <p><strong> Faculty:</strong> {course.faculty}</p>
+                                    <p><strong> Stream:</strong> {course.stream}</p>
+                                    <p><strong> Assigned Lecturer:</strong> 
                                         <span className={course.lecturer_name ? 'text-success' : 'text-warning'}>
                                             {course.lecturer_name || 'Not Assigned'}
                                         </span>
                                     </p>
-                                    <p><strong>👥 Total Students:</strong> {course.total_registered_students}</p>
-                                    <p><strong>📝 Course Code:</strong> {course.course_code}</p>
+                                    <p><strong> Total Students:</strong> {course.total_registered_students}</p>
+                                    <p><strong> Course Code:</strong> {course.course_code}</p>
                                 </div>
                             </div>
                         </div>

@@ -41,8 +41,22 @@ app.get('/', (req, res) => {
 });
 
 const PORT = process.env.PORT || 5000;
-app.listen(PORT, () => {
+
+const server = app.listen(PORT, () => {
     console.log(`🚀 Server running on port ${PORT}`);
     console.log(`📊 API Health: http://localhost:${PORT}/api/health`);
     console.log(`🔗 Frontend: http://localhost:3000`);
+});
+
+server.on('error', (err) => {
+    if (err.code === 'EADDRINUSE') {
+        console.error(`\n❌ Port ${PORT} is already in use.\n` +
+            ` - Stop the process using that port or set a different PORT in your .env file.\n` +
+            ` - On Windows PowerShell you can run: Get-Process -Id (Get-NetTCPConnection -LocalPort ${PORT}).OwningProcess | Stop-Process\n` +
+            ` - Or find the PID: netstat -ano | findstr :${PORT}\n`);
+        process.exit(1);
+    } else {
+        console.error('Server error:', err);
+        process.exit(1);
+    }
 });

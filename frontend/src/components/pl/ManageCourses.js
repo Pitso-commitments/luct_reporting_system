@@ -19,7 +19,7 @@ const ManageCourses = ({ courses, onCoursesUpdate }) => {
         try {
             setLoading(true);
             await courseAPI.create(formData);
-            alert('✅ Course created successfully!');
+            alert(' Course created successfully!');
             setShowForm(false);
             setFormData({
                 course_code: '',
@@ -49,7 +49,7 @@ const ManageCourses = ({ courses, onCoursesUpdate }) => {
         <div>
             <div className="d-flex justify-content-between align-items-center mb-4">
                 <div>
-                    <h4 className="mb-1">📚 Manage Courses</h4>
+                    <h4 className="mb-1"> Manage Courses</h4>
                     <p className="text-muted mb-0">Create and manage courses in your faculty</p>
                 </div>
                 <div>
@@ -57,7 +57,7 @@ const ManageCourses = ({ courses, onCoursesUpdate }) => {
                         className="btn btn-primary" 
                         onClick={() => setShowForm(!showForm)}
                     >
-                        {showForm ? '❌ Cancel' : '+ Add New Course'}
+                        {showForm ? ' Cancel' : '+ Add New Course'}
                     </button>
                 </div>
             </div>
@@ -65,7 +65,7 @@ const ManageCourses = ({ courses, onCoursesUpdate }) => {
             {showForm && (
                 <div className="card mb-4">
                     <div className="card-header bg-success text-white">
-                        <h5 className="mb-0">➕ Create New Course</h5>
+                        <h5 className="mb-0"> Create New Course</h5>
                     </div>
                     <div className="card-body">
                         <form onSubmit={handleSubmit}>
@@ -73,7 +73,7 @@ const ManageCourses = ({ courses, onCoursesUpdate }) => {
                                 <div className="col-md-6">
                                     <div className="mb-3">
                                         <label className="form-label">
-                                            <strong>🔢 Course Code *</strong>
+                                            <strong> Course Code *</strong>
                                         </label>
                                         <input
                                             type="text"
@@ -89,7 +89,7 @@ const ManageCourses = ({ courses, onCoursesUpdate }) => {
                                 <div className="col-md-6">
                                     <div className="mb-3">
                                         <label className="form-label">
-                                            <strong>📖 Course Name *</strong>
+                                            <strong> Course Name *</strong>
                                         </label>
                                         <input
                                             type="text"
@@ -107,7 +107,7 @@ const ManageCourses = ({ courses, onCoursesUpdate }) => {
                                 <div className="col-md-6">
                                     <div className="mb-3">
                                         <label className="form-label">
-                                            <strong>🏛️ Faculty *</strong>
+                                            <strong> Faculty *</strong>
                                         </label>
                                         <input
                                             type="text"
@@ -123,7 +123,7 @@ const ManageCourses = ({ courses, onCoursesUpdate }) => {
                                 <div className="col-md-6">
                                     <div className="mb-3">
                                         <label className="form-label">
-                                            <strong>📊 Stream</strong>
+                                            <strong> Stream</strong>
                                         </label>
                                         <input
                                             type="text"
@@ -138,7 +138,7 @@ const ManageCourses = ({ courses, onCoursesUpdate }) => {
                             </div>
                             <div className="mb-3">
                                 <label className="form-label">
-                                    <strong>👥 Total Registered Students *</strong>
+                                    <strong>Total Registered Students *</strong>
                                 </label>
                                 <input
                                     type="number"
@@ -156,7 +156,7 @@ const ManageCourses = ({ courses, onCoursesUpdate }) => {
                                 className="btn btn-success"
                                 disabled={loading}
                             >
-                                {loading ? 'Creating...' : '📝 Create Course'}
+                                {loading ? 'Creating...' : ' Create Course'}
                             </button>
                         </form>
                     </div>
@@ -173,16 +173,16 @@ const ManageCourses = ({ courses, onCoursesUpdate }) => {
                             </div>
                             <div className="card-body">
                                 <div className="mb-2">
-                                    <strong>🏛️ Faculty:</strong> {course.faculty}
+                                    <strong> Faculty:</strong> {course.faculty}
                                 </div>
                                 <div className="mb-2">
-                                    <strong>📊 Stream:</strong> {course.stream}
+                                    <strong> Stream:</strong> {course.stream}
                                 </div>
                                 <div className="mb-2">
-                                    <strong>👥 Students:</strong> {course.total_registered_students} registered
+                                    <strong> Students:</strong> {course.total_registered_students} registered
                                 </div>
                                 <div className="mb-2">
-                                    <strong>👨‍🏫 Lecturer:</strong> 
+                                    <strong> Lecturer:</strong> 
                                     <span className={course.lecturer_name ? 'text-success' : 'text-warning'}>
                                         {course.lecturer_name || 'Not assigned'}
                                     </span>
@@ -191,9 +191,9 @@ const ManageCourses = ({ courses, onCoursesUpdate }) => {
                             <div className="card-footer bg-transparent">
                                 <small className="text-muted">
                                     {course.assigned_lecturer_id ? (
-                                        <span className="text-success">✅ Active</span>
+                                        <span className="text-success"> Active</span>
                                     ) : (
-                                        <span className="text-warning">⏳ Needs assignment</span>
+                                        <span className="text-warning"> Needs assignment</span>
                                     )}
                                 </small>
                             </div>
@@ -205,7 +205,7 @@ const ManageCourses = ({ courses, onCoursesUpdate }) => {
             {courses.length === 0 && (
                 <div className="text-center py-5">
                     <div className="alert alert-info">
-                        <h5>📚 No Courses Yet</h5>
+                        <h5> No Courses Yet</h5>
                         <p className="mb-3">You haven't created any courses yet.</p>
                         <button 
                             className="btn btn-primary"

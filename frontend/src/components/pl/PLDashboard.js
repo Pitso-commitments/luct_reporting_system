@@ -15,6 +15,8 @@ const PLDashboard = () => {
     const [activeTab, setActiveTab] = useState('overview');
     const [searchTerm, setSearchTerm] = useState('');
     const [exportLoading, setExportLoading] = useState(false);
+    const [feedbackMap, setFeedbackMap] = useState({});
+    const [submittingFeedback, setSubmittingFeedback] = useState({});
 
     useEffect(() => {
         fetchPLData();
@@ -23,7 +25,7 @@ const PLDashboard = () => {
     const fetchPLData = async () => {
         try {
             setLoading(true);
-            console.log('📊 Fetching PL dashboard data...');
+            console.log(' Fetching PL dashboard data...');
 
             const [reportsRes, coursesRes, lecturersRes] = await Promise.all([
                 reportAPI.getAllReports(),
@@ -31,7 +33,7 @@ const PLDashboard = () => {
                 courseAPI.getLecturers()
             ]);
 
-            console.log('✅ Data loaded:', {
+            console.log(' Data loaded:', {
                 reports: reportsRes.data?.length || 0,
                 courses: coursesRes.data?.length || 0,
                 lecturers: lecturersRes.data?.length || 0
@@ -43,7 +45,7 @@ const PLDashboard = () => {
             calculateStats(reportsRes.data || [], coursesRes.data || [], lecturersRes.data || []);
             
         } catch (error) {
-            console.error('❌ Error fetching PL data:', error);
+            console.error(' Error fetching PL data:', error);
             alert('Failed to load dashboard data. Please try again.');
         } finally {
             setLoading(false);
@@ -84,7 +86,7 @@ const PLDashboard = () => {
     const exportReportsToExcel = async () => {
         try {
             setExportLoading(true);
-            console.log('📤 Exporting reports to Excel...');
+            console.log(' Exporting reports to Excel...');
 
             const response = await reportAPI.exportReports();
             
@@ -117,15 +119,15 @@ const PLDashboard = () => {
             // Clean up URL
             window.URL.revokeObjectURL(url);
             
-            console.log('✅ Reports exported successfully');
+            console.log(' Reports exported successfully');
             
             // Show success message
             setTimeout(() => {
-                alert(`✅ Reports exported successfully!\n\nFile: ${filename}\nTotal Reports: ${reports.length}`);
+                alert(` Reports exported successfully!\n\nFile: ${filename}\nTotal Reports: ${reports.length}`);
             }, 100);
             
         } catch (error) {
-            console.error('❌ Export error:', error);
+            console.error(' Export error:', error);
             
             let errorMessage = 'Failed to export reports. ';
             if (error.response?.status === 404) {
@@ -164,7 +166,7 @@ const PLDashboard = () => {
                         <div className="card-body">
                             <div className="row align-items-center">
                                 <div className="col-md-8">
-                                    <h2 className="mb-1">👨‍💼 Program Leader Dashboard</h2>
+                                    <h2 className="mb-1"> Program Leader Dashboard</h2>
                                     <p className="mb-0 opacity-75">
                                         Welcome back, {user?.name}! Manage courses, lecturers, and monitor faculty performance.
                                     </p>
@@ -251,7 +253,7 @@ const PLDashboard = () => {
                                         Exporting...
                                     </>
                                 ) : (
-                                    '📊 Export Reports to Excel'
+                                    ' Export Reports to Excel'
                                 )}
                             </button>
                             {reports.length === 0 && (
@@ -264,7 +266,7 @@ const PLDashboard = () => {
                                 onClick={fetchPLData}
                                 disabled={loading}
                             >
-                                🔄 Refresh Data
+                                 Refresh Data
                             </button>
                         </div>
                     </div>
@@ -278,7 +280,7 @@ const PLDashboard = () => {
                                         className={`nav-link ${activeTab === 'overview' ? 'active' : ''}`}
                                         onClick={() => setActiveTab('overview')}
                                     >
-                                        📈 Overview
+                                         Overview
                                     </button>
                                 </li>
                                 <li className="nav-item">
@@ -286,7 +288,7 @@ const PLDashboard = () => {
                                         className={`nav-link ${activeTab === 'courses' ? 'active' : ''}`}
                                         onClick={() => setActiveTab('courses')}
                                     >
-                                        📚 Manage Courses
+                                         Manage Courses
                                     </button>
                                 </li>
                                 <li className="nav-item">
@@ -294,7 +296,7 @@ const PLDashboard = () => {
                                         className={`nav-link ${activeTab === 'assign' ? 'active' : ''}`}
                                         onClick={() => setActiveTab('assign')}
                                     >
-                                        👨‍🏫 Assign Lecturers
+                                         Assign Lecturers
                                     </button>
                                 </li>
                                 <li className="nav-item">
@@ -302,7 +304,7 @@ const PLDashboard = () => {
                                         className={`nav-link ${activeTab === 'reports' ? 'active' : ''}`}
                                         onClick={() => setActiveTab('reports')}
                                     >
-                                        📋 All Reports ({reports.length})
+                                         All Reports ({reports.length})
                                     </button>
                                 </li>
                             </ul>
@@ -316,7 +318,7 @@ const PLDashboard = () => {
                                         <div className="col-md-6">
                                             <div className="card">
                                                 <div className="card-header bg-primary text-white">
-                                                    <h5 className="mb-0">📈 Recent Reports</h5>
+                                                    <h5 className="mb-0"> Recent Reports</h5>
                                                 </div>
                                                 <div className="card-body">
                                                     {recentReports.length > 0 ? (
@@ -327,12 +329,12 @@ const PLDashboard = () => {
                                                                         <div>
                                                                             <h6 className="mb-1">{report.course_name}</h6>
                                                                             <small className="text-muted">
-                                                                                👨‍🏫 {report.lecturer_name} • 📅 {new Date(report.date_of_lecture).toLocaleDateString()}
+                                                                                 {report.lecturer_name} •  {new Date(report.date_of_lecture).toLocaleDateString()}
                                                                             </small>
                                                                             <br/>
                                                                             <small>
-                                                                                👥 {report.actual_students_present}/{report.total_registered_students} students • 
-                                                                                📊 {report.total_registered_students > 0 ? 
+                                                                                 {report.actual_students_present}/{report.total_registered_students} students • 
+                                                                                 {report.total_registered_students > 0 ? 
                                                                                     Math.round((report.actual_students_present / report.total_registered_students) * 100) : 0}%
                                                                             </small>
                                                                         </div>
@@ -356,7 +358,7 @@ const PLDashboard = () => {
                                         <div className="col-md-6">
                                             <div className="card">
                                                 <div className="card-header bg-success text-white">
-                                                    <h5 className="mb-0">📚 Course Summary</h5>
+                                                    <h5 className="mb-0"> Course Summary</h5>
                                                 </div>
                                                 <div className="card-body">
                                                     {courses.length > 0 ? (
@@ -371,11 +373,11 @@ const PLDashboard = () => {
                                                                             </small>
                                                                             <br/>
                                                                             <small>
-                                                                                👥 {course.total_registered_students} students • 
+                                                                                 {course.total_registered_students} students • 
                                                                                 {course.assigned_lecturer_id ? (
-                                                                                    <span className="text-success"> ✅ Assigned</span>
+                                                                                    <span className="text-success">  Assigned</span>
                                                                                 ) : (
-                                                                                    <span className="text-warning"> ⏳ Pending</span>
+                                                                                    <span className="text-warning">  Pending</span>
                                                                                 )}
                                                                             </small>
                                                                         </div>
@@ -430,7 +432,7 @@ const PLDashboard = () => {
                                                     value={searchTerm}
                                                     onChange={(e) => setSearchTerm(e.target.value)}
                                                 />
-                                                <span className="input-group-text">🔍</span>
+                                                <span className="input-group-text"></span>
                                             </div>
                                         </div>
                                         <div className="col-md-6">
@@ -470,15 +472,15 @@ const PLDashboard = () => {
                                                         <div className="card-body">
                                                             <div className="row">
                                                                 <div className="col-md-6">
-                                                                    <p><strong>📚 Topic:</strong> {report.topic_taught}</p>
-                                                                    <p><strong>🎯 Learning Outcomes:</strong> {report.learning_outcomes}</p>
+                                                                    <p><strong> Topic:</strong> {report.topic_taught}</p>
+                                                                    <p><strong> Learning Outcomes:</strong> {report.learning_outcomes}</p>
                                                                     {report.lecturer_recommendations && (
-                                                                        <p><strong>💡 Recommendations:</strong> {report.lecturer_recommendations}</p>
+                                                                        <p><strong> Recommendations:</strong> {report.lecturer_recommendations}</p>
                                                                     )}
                                                                 </div>
                                                                 <div className="col-md-6">
                                                                     <div className="mb-3">
-                                                                        <strong>👥 Attendance:</strong>
+                                                                        <strong> Attendance:</strong>
                                                                         <div className="mt-2">
                                                                             <div className="d-flex justify-content-between">
                                                                                 <span>
@@ -500,14 +502,48 @@ const PLDashboard = () => {
                                                                             </div>
                                                                         </div>
                                                                     </div>
-                                                                    <p><strong>🏛️ Faculty:</strong> {report.faculty_name}</p>
-                                                                    <p><strong>📍 Venue:</strong> {report.venue}</p>
+                                                                    <p><strong> Faculty:</strong> {report.faculty_name}</p>
+                                                                    <p><strong> Venue:</strong> {report.venue}</p>
                                                                 </div>
                                                             </div>
 
-                                                            {report.prl_feedback && (
+                                                            {report.prl_feedback ? (
                                                                 <div className="alert alert-info mt-3">
-                                                                    <strong>💬 PRL Feedback:</strong> {report.prl_feedback}
+                                                                    <strong> PRL Feedback:</strong> {report.prl_feedback}
+                                                                </div>
+                                                            ) : (
+                                                                <div className="mt-3">
+                                                                    <label className="form-label"><strong>Add Feedback:</strong></label>
+                                                                    <textarea
+                                                                        className="form-control mb-2"
+                                                                        rows={3}
+                                                                        placeholder="Provide your feedback or reflection for this report..."
+                                                                        value={feedbackMap[report.id] || ''}
+                                                                        onChange={(e) => setFeedbackMap({ ...feedbackMap, [report.id]: e.target.value })}
+                                                                    />
+                                                                    <div className="d-flex justify-content-end">
+                                                                        <button
+                                                                            className="btn btn-sm btn-primary"
+                                                                            disabled={!feedbackMap[report.id] || submittingFeedback[report.id]}
+                                                                            onClick={async () => {
+                                                                                try {
+                                                                                    setSubmittingFeedback({ ...submittingFeedback, [report.id]: true });
+                                                                                    await reportAPI.addFeedback(report.id, feedbackMap[report.id]);
+                                                                                    alert('Feedback submitted successfully');
+                                                                                    // clear and refresh
+                                                                                    setFeedbackMap({ ...feedbackMap, [report.id]: '' });
+                                                                                    fetchPLData();
+                                                                                } catch (error) {
+                                                                                    console.error('Error submitting feedback:', error);
+                                                                                    alert('Failed to submit feedback. ' + (error.response?.data?.error || ''));
+                                                                                } finally {
+                                                                                    setSubmittingFeedback({ ...submittingFeedback, [report.id]: false });
+                                                                                }
+                                                                            }}
+                                                                        >
+                                                                            {submittingFeedback[report.id] ? 'Submitting...' : 'Submit Feedback'}
+                                                                        </button>
+                                                                    </div>
                                                                 </div>
                                                             )}
 
@@ -525,7 +561,7 @@ const PLDashboard = () => {
                                     ) : (
                                         <div className="text-center py-5">
                                             <div className="alert alert-info">
-                                                <h5>📝 No Reports Found</h5>
+                                                <h5> No Reports Found</h5>
                                                 <p className="mb-3">
                                                     {reports.length === 0 
                                                         ? "No reports have been created yet." 

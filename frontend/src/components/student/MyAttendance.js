@@ -162,7 +162,7 @@ const MyAttendance = () => {
         <div className="container-fluid">
             <div className="row">
                 <div className="col-12">
-                    <h2 className="mb-4">📊 My Attendance Tracking</h2>
+                    <h2 className="mb-4"> My Attendance Tracking</h2>
                     
                     {error && (
                         <div className="alert alert-warning">
@@ -172,14 +172,14 @@ const MyAttendance = () => {
                                     className="btn btn-sm btn-outline-primary me-2"
                                     onClick={fetchAttendanceData}
                                 >
-                                    🔄 Try Again
+                                     Try Again
                                 </button>
                                 {user.role === 'student' && (
                                     <button 
                                         className="btn btn-sm btn-outline-success"
                                         onClick={() => window.location.href = '/student/dashboard?tab=enroll'}
                                     >
-                                        📚 Enroll in Courses
+                                         Enroll in Courses
                                     </button>
                                 )}
                             </div>
@@ -230,10 +230,10 @@ const MyAttendance = () => {
                             <h5>No Attendance Data Available</h5>
                             <p>This could be because:</p>
                             <ul>
-                                <li>📝 No lecture reports have been created for your faculty yet</li>
-                                <li>🎓 You are not enrolled in any courses</li>
-                                <li>👨‍🏫 Lecturers haven't submitted reports for your classes</li>
-                                <li>🏫 Your faculty information might need to be updated</li>
+                                <li> No lecture reports have been created for your faculty yet</li>
+                                <li> You are not enrolled in any courses</li>
+                                <li> Lecturers haven't submitted reports for your classes</li>
+                                <li> Your faculty information might need to be updated</li>
                             </ul>
                             <div className="mt-3">
                                 <strong>Your current information:</strong><br />
@@ -245,14 +245,14 @@ const MyAttendance = () => {
                                     className="btn btn-primary me-2"
                                     onClick={fetchAttendanceData}
                                 >
-                                    🔄 Refresh Data
+                                     Refresh Data
                                 </button>
                                 {user.role === 'student' && (
                                     <button 
                                         className="btn btn-success"
                                         onClick={() => window.location.href = '/student/dashboard?tab=enroll'}
                                     >
-                                        📚 Enroll in Courses
+                                         Enroll in Courses
                                     </button>
                                 )}
                             </div>

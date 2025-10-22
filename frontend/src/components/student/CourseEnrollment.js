@@ -33,11 +33,11 @@ const fetchCourses = async () => {
         setAvailableCourses(availableCoursesData);
         setEnrolledCourses(enrolledCoursesData);
         
-        console.log('✅ Available courses:', availableCoursesData.length);
-        console.log('✅ Enrolled courses:', enrolledCoursesData.length);
+        console.log(' Available courses:', availableCoursesData.length);
+        console.log(' Enrolled courses:', enrolledCoursesData.length);
         
     } catch (error) {
-        console.error('❌ Error fetching courses:', error);
+        console.error(' Error fetching courses:', error);
         alert('Failed to load courses. Please try again.');
     } finally {
         setLoading(false);
@@ -47,20 +47,20 @@ const fetchCourses = async () => {
     const enrollInCourse = async (courseId) => {
         try {
             setEnrolling(prev => ({ ...prev, [courseId]: true }));
-            console.log('🎓 Enrolling in course:', courseId);
+            console.log(' Enrolling in course:', courseId);
             
             const response = await courseAPI.enrollInCourse(courseId);
             
-            console.log('✅ Enrollment successful:', response.data);
-            alert(`✅ ${response.data.message}`);
+            console.log(' Enrollment successful:', response.data);
+            alert(` ${response.data.message}`);
             
             // Refresh the course lists
             fetchCourses();
             
         } catch (error) {
-            console.error('❌ Enrollment error:', error);
+            console.error(' Enrollment error:', error);
             const errorMessage = error.response?.data?.error || 'Failed to enroll. Please try again.';
-            alert(`❌ ${errorMessage}`);
+            alert(` ${errorMessage}`);
         } finally {
             setEnrolling(prev => ({ ...prev, [courseId]: false }));
         }
@@ -82,7 +82,7 @@ const fetchCourses = async () => {
         <div className="container-fluid">
             <div className="row">
                 <div className="col-12">
-                    <h2 className="mb-4">📚 Course Enrollment</h2>
+                    <h2 className="mb-4"> Course Enrollment</h2>
 
                     {/* Navigation Tabs */}
                     <div className="card mb-4">
@@ -93,7 +93,7 @@ const fetchCourses = async () => {
                                         className={`nav-link ${activeTab === 'available' ? 'active' : ''}`}
                                         onClick={() => setActiveTab('available')}
                                     >
-                                        📋 Available Courses 
+                                         Available Courses 
                                         {availableCourses.length > 0 && (
                                             <span className="badge bg-primary ms-2">{availableCourses.length}</span>
                                         )}
@@ -104,7 +104,7 @@ const fetchCourses = async () => {
                                         className={`nav-link ${activeTab === 'enrolled' ? 'active' : ''}`}
                                         onClick={() => setActiveTab('enrolled')}
                                     >
-                                        🎓 My Enrolled Courses
+                                         My Enrolled Courses
                                         {enrolledCourses.length > 0 && (
                                             <span className="badge bg-success ms-2">{enrolledCourses.length}</span>
                                         )}
@@ -129,7 +129,7 @@ const fetchCourses = async () => {
                                             onClick={fetchCourses}
                                             disabled={loading}
                                         >
-                                            🔄 Refresh
+                                             Refresh
                                         </button>
                                     </div>
 
@@ -144,10 +144,10 @@ const fetchCourses = async () => {
                                                         </div>
                                                         <div className="card-body">
                                                             <p className="card-text">
-                                                                <strong>🏛️ Faculty:</strong> {course.faculty}<br/>
-                                                                <strong>📊 Stream:</strong> {course.stream}<br/>
-                                                                <strong>👨‍🏫 Lecturer:</strong> {course.lecturer_name || 'Not assigned'}<br/>
-                                                                <strong>👥 Students:</strong> {course.total_registered_students} registered
+                                                                <strong> Faculty:</strong> {course.faculty}<br/>
+                                                                <strong> Stream:</strong> {course.stream}<br/>
+                                                                <strong> Lecturer:</strong> {course.lecturer_name || 'Not assigned'}<br/>
+                                                                <strong> Students:</strong> {course.total_registered_students} registered
                                                             </p>
                                                             <button
                                                                 className={`btn w-100 ${enrolling[course.id] ? 'btn-secondary' : 'btn-success'}`}
@@ -160,7 +160,7 @@ const fetchCourses = async () => {
                                                                         Enrolling...
                                                                     </>
                                                                 ) : (
-                                                                    '🎓 Enroll Now'
+                                                                    ' Enroll Now'
                                                                 )}
                                                             </button>
                                                         </div>
@@ -171,7 +171,7 @@ const fetchCourses = async () => {
                                     ) : (
                                         <div className="text-center py-5">
                                             <div className="alert alert-success">
-                                                <h5>🎉 All Caught Up!</h5>
+                                                <h5> All Caught Up!</h5>
                                                 <p className="mb-0">
                                                     You've enrolled in all available courses in your faculty.
                                                     Check your enrolled courses tab to see what you're taking.
@@ -197,7 +197,7 @@ const fetchCourses = async () => {
                                             onClick={fetchCourses}
                                             disabled={loading}
                                         >
-                                            🔄 Refresh
+                                             Refresh
                                         </button>
                                     </div>
 
@@ -212,15 +212,15 @@ const fetchCourses = async () => {
                                                         </div>
                                                         <div className="card-body">
                                                             <p className="card-text">
-                                                                <strong>👨‍🏫 Lecturer:</strong> {course.lecturer_name || 'Not assigned'}<br/>
-                                                                <strong>🏛️ Faculty:</strong> {course.faculty}<br/>
-                                                                <strong>📊 Stream:</strong> {course.stream}<br/>
-                                                                <strong>👥 Students:</strong> {course.total_registered_students} registered<br/>
-                                                                <strong>📅 Enrolled:</strong> {new Date(course.enrolled_at).toLocaleDateString()}
+                                                                <strong> Lecturer:</strong> {course.lecturer_name || 'Not assigned'}<br/>
+                                                                <strong>Faculty:</strong> {course.faculty}<br/>
+                                                                <strong> Stream:</strong> {course.stream}<br/>
+                                                                <strong> Students:</strong> {course.total_registered_students} registered<br/>
+                                                                <strong> Enrolled:</strong> {new Date(course.enrolled_at).toLocaleDateString()}
                                                             </p>
                                                             <div className="text-center">
                                                                 <span className="badge bg-success p-2">
-                                                                    ✅ Enrolled
+                                                                     Enrolled
                                                                 </span>
                                                             </div>
                                                         </div>
@@ -231,7 +231,7 @@ const fetchCourses = async () => {
                                     ) : (
                                         <div className="text-center py-5">
                                             <div className="alert alert-info">
-                                                <h5>📚 No Enrolled Courses</h5>
+                                                <h5> No Enrolled Courses</h5>
                                                 <p className="mb-3">
                                                     You haven't enrolled in any courses yet.
                                                 </p>

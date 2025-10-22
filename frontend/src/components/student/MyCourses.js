@@ -49,7 +49,7 @@ const MyCourses = () => {
             <div className="row">
                 <div className="col-12">
                     <div className="d-flex justify-content-between align-items-center mb-4">
-                        <h4>📚 My Courses</h4>
+                        <h4> My Courses</h4>
                         <select 
                             className="form-select w-auto"
                             value={filter}
@@ -71,22 +71,22 @@ const MyCourses = () => {
                                     </div>
                                     <div className="card-body">
                                         <div className="mb-2">
-                                            <strong>👨‍🏫 Lecturer:</strong> 
+                                            <strong> Lecturer:</strong> 
                                             <span className={course.lecturer_name ? '' : 'text-muted'}>
                                                 {course.lecturer_name || 'Not assigned'}
                                             </span>
                                         </div>
                                         <div className="mb-2">
-                                            <strong>🏛️ Faculty:</strong> {course.faculty}
+                                            <strong> Faculty:</strong> {course.faculty}
                                         </div>
                                         <div className="mb-2">
-                                            <strong>📊 Stream:</strong> {course.stream}
+                                            <strong> Stream:</strong> {course.stream}
                                         </div>
                                         <div className="mb-2">
-                                            <strong>👥 Students:</strong> {course.total_registered_students} registered
+                                            <strong> Students:</strong> {course.total_registered_students} registered
                                         </div>
                                         <div className="mb-2">
-                                            <strong>📍 Typical Venue:</strong> 
+                                            <strong> Typical Venue:</strong> 
                                             <span className="text-muted"> Check timetable</span>
                                         </div>
                                     </div>

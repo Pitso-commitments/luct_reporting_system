@@ -16,12 +16,12 @@ const AssignLecturer = ({ courses, lecturers, onAssignmentUpdate }) => {
             
             await courseAPI.assignLecturer(courseId, assignments[courseId]);
             
-            alert('✅ Lecturer assigned successfully!');
+            alert(' Lecturer assigned successfully!');
             setAssignments(prev => ({ ...prev, [courseId]: '' }));
             onAssignmentUpdate();
             
         } catch (error) {
-            console.error('❌ Assignment error:', error);
+            console.error(' Assignment error:', error);
             alert('Failed to assign lecturer. Please try again.');
         } finally {
             setLoading(prev => ({ ...prev, [courseId]: false }));
@@ -35,7 +35,7 @@ const AssignLecturer = ({ courses, lecturers, onAssignmentUpdate }) => {
         <div>
             <div className="d-flex justify-content-between align-items-center mb-4">
                 <div>
-                    <h4 className="mb-1">👨‍🏫 Assign Lecturers to Courses</h4>
+                    <h4 className="mb-1"> Assign Lecturers to Courses</h4>
                     <p className="text-muted mb-0">
                         Assign lecturers to unassigned courses and manage existing assignments
                     </p>
@@ -54,7 +54,7 @@ const AssignLecturer = ({ courses, lecturers, onAssignmentUpdate }) => {
             <div className="card mb-4">
                 <div className="card-header bg-warning text-dark">
                     <h5 className="mb-0">
-                        ⏳ Unassigned Courses 
+                         Unassigned Courses 
                         <span className="badge bg-dark ms-2">{unassignedCourses.length}</span>
                     </h5>
                 </div>
@@ -67,8 +67,8 @@ const AssignLecturer = ({ courses, lecturers, onAssignmentUpdate }) => {
                                         <div className="card-body">
                                             <h6>{course.course_name} ({course.course_code})</h6>
                                             <p className="mb-2">
-                                                <strong>📊 Stream:</strong> {course.stream}<br/>
-                                                <strong>👥 Students:</strong> {course.total_registered_students}
+                                                <strong> Stream:</strong> {course.stream}<br/>
+                                                <strong> Students:</strong> {course.total_registered_students}
                                             </p>
                                             
                                             <div className="mb-3">
@@ -103,7 +103,7 @@ const AssignLecturer = ({ courses, lecturers, onAssignmentUpdate }) => {
                                                         Assigning...
                                                     </>
                                                 ) : (
-                                                    '✅ Assign Lecturer'
+                                                    ' Assign Lecturer'
                                                 )}
                                             </button>
                                         </div>
@@ -114,7 +114,7 @@ const AssignLecturer = ({ courses, lecturers, onAssignmentUpdate }) => {
                     ) : (
                         <div className="text-center py-4">
                             <div className="alert alert-success">
-                                <h5>🎉 All Courses Assigned!</h5>
+                                <h5> All Courses Assigned!</h5>
                                 <p className="mb-0">All courses have been assigned to lecturers.</p>
                             </div>
                         </div>
@@ -126,7 +126,7 @@ const AssignLecturer = ({ courses, lecturers, onAssignmentUpdate }) => {
             <div className="card">
                 <div className="card-header bg-success text-white">
                     <h5 className="mb-0">
-                        ✅ Currently Assigned Courses
+                         Currently Assigned Courses
                         <span className="badge bg-light text-dark ms-2">{assignedCourses.length}</span>
                     </h5>
                 </div>
@@ -139,13 +139,13 @@ const AssignLecturer = ({ courses, lecturers, onAssignmentUpdate }) => {
                                         <div className="card-body">
                                             <h6>{course.course_name} ({course.course_code})</h6>
                                             <p className="mb-1">
-                                                <strong>👨‍🏫 Lecturer:</strong> {course.lecturer_name}
+                                                <strong> Lecturer:</strong> {course.lecturer_name}
                                             </p>
                                             <p className="mb-1">
-                                                <strong>📧 Email:</strong> {course.lecturer_email || 'N/A'}
+                                                <strong> Email:</strong> {course.lecturer_email || 'N/A'}
                                             </p>
                                             <p className="mb-2">
-                                                <strong>👥 Students:</strong> {course.total_registered_students}
+                                                <strong> Students:</strong> {course.total_registered_students}
                                             </p>
                                             <div className="text-center">
                                                 <span className="badge bg-success">Assigned</span>
@@ -168,7 +168,7 @@ const AssignLecturer = ({ courses, lecturers, onAssignmentUpdate }) => {
             {/* Lecturers Summary */}
             <div className="card mt-4">
                 <div className="card-header bg-info text-white">
-                    <h5 className="mb-0">👨‍🏫 Available Lecturers</h5>
+                    <h5 className="mb-0"> Available Lecturers</h5>
                 </div>
                 <div className="card-body">
                     <div className="row">

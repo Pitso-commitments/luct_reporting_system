@@ -15,7 +15,7 @@ const LecturerDashboard = () => {
                         <div className="card-body">
                             <div className="row align-items-center">
                                 <div className="col-md-8">
-                                    <h2 className="mb-1">👨‍🏫 Lecturer Dashboard</h2>
+                                    <h2 className="mb-1"> Lecturer Dashboard</h2>
                                     <p className="text-muted mb-0">
                                         Create reports, manage your lectures, and view student feedback
                                     </p>
@@ -38,7 +38,7 @@ const LecturerDashboard = () => {
                                         className={`nav-link ${activeTab === 'create' ? 'active' : ''}`}
                                         onClick={() => setActiveTab('create')}
                                     >
-                                        📝 Create New Report
+                                         Create New Report
                                     </button>
                                 </li>
                                 <li className="nav-item">
@@ -46,7 +46,7 @@ const LecturerDashboard = () => {
                                         className={`nav-link ${activeTab === 'view' ? 'active' : ''}`}
                                         onClick={() => setActiveTab('view')}
                                     >
-                                        📋 View My Reports
+                                        View My Reports
                                     </button>
                                 </li>
                                 <li className="nav-item">
@@ -54,7 +54,7 @@ const LecturerDashboard = () => {
                                         className={`nav-link ${activeTab === 'ratings' ? 'active' : ''}`}
                                         onClick={() => setActiveTab('ratings')}
                                     >
-                                        ⭐ Student Ratings & Feedback
+                                         Student Ratings & Feedback
                                     </button>
                                 </li>
                             </ul>

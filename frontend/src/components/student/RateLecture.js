@@ -74,11 +74,11 @@ const RateLecture = () => {
     const handleRateLecture = async (reportId, rating, comment = '') => {
         try {
             await ratingAPI.add({ reportId, rating, comment });
-            alert('✅ Rating submitted successfully!');
+            alert(' Rating submitted successfully!');
             fetchData(); // Refresh data
         } catch (error) {
             const errorMessage = error.response?.data?.error || 'Please try again';
-            alert(`❌ Error submitting rating: ${errorMessage}`);
+            alert(` Error submitting rating: ${errorMessage}`);
         }
     };
 
@@ -103,26 +103,26 @@ const RateLecture = () => {
         <div className="container-fluid">
             <div className="row">
                 <div className="col-12">
-                    <h2 className="mb-3">⭐ Rate Lectures</h2>
+                    <h2 className="mb-3"> Rate Lectures</h2>
                     <p className="text-muted mb-4">
                         Provide feedback on lectures you've attended. Your ratings help improve teaching quality.
                     </p>
 
                     {error && (
                         <div className="alert alert-warning">
-                            <strong>⚠️ Notice:</strong> {error}
+                            <strong> Notice:</strong> {error}
                             <div className="mt-2">
                                 <button 
                                     className="btn btn-sm btn-outline-primary me-2"
                                     onClick={fetchData}
                                 >
-                                    🔄 Retry
+                                     Retry
                                 </button>
                                 <button 
                                     className="btn btn-sm btn-outline-secondary"
                                     onClick={() => window.location.reload()}
                                 >
-                                    🔃 Refresh Page
+                                     Refresh Page
                                 </button>
                             </div>
                         </div>
@@ -137,7 +137,7 @@ const RateLecture = () => {
                                         className={`nav-link ${activeTab === 'rate' ? 'active' : ''}`}
                                         onClick={() => setActiveTab('rate')}
                                     >
-                                        📝 Rate Lectures 
+                                         Rate Lectures 
                                         {unratedReports.length > 0 && (
                                             <span className="badge bg-primary ms-2">{unratedReports.length}</span>
                                         )}
@@ -148,7 +148,7 @@ const RateLecture = () => {
                                         className={`nav-link ${activeTab === 'myRatings' ? 'active' : ''}`}
                                         onClick={() => setActiveTab('myRatings')}
                                     >
-                                        📊 My Ratings 
+                                         My Ratings 
                                         {ratings.length > 0 && (
                                             <span className="badge bg-success ms-2">{ratings.length}</span>
                                         )}
@@ -177,12 +177,12 @@ const RateLecture = () => {
                                         ))
                                     ) : reports.length > 0 ? (
                                         <div className="alert alert-success text-center">
-                                            <h5>🎉 All Caught Up!</h5>
+                                            <h5> All Caught Up!</h5>
                                             <p className="mb-0">You've rated all available lectures. Thank you for your feedback!</p>
                                         </div>
                                     ) : (
                                         <div className="alert alert-info text-center">
-                                            <h5>📝 No Lectures Available</h5>
+                                            <h5> No Lectures Available</h5>
                                             <p className="mb-2">There are no lectures available for rating right now.</p>
                                             <small>This could be because:</small>
                                             <ul className="text-start mt-2">
@@ -223,7 +223,7 @@ const RateLecture = () => {
                                             {/* Ratings Statistics */}
                                             <div className="card mt-4">
                                                 <div className="card-header bg-light">
-                                                    <h6 className="mb-0">📈 Rating Statistics</h6>
+                                                    <h6 className="mb-0"> Rating Statistics</h6>
                                                 </div>
                                                 <div className="card-body">
                                                     <div className="row text-center">
@@ -255,7 +255,7 @@ const RateLecture = () => {
                                         </div>
                                     ) : (
                                         <div className="alert alert-info text-center">
-                                            <h5>📊 No Ratings Yet</h5>
+                                            <h5> No Ratings Yet</h5>
                                             <p className="mb-0">
                                                 You haven't rated any lectures yet. 
                                                 Switch to the "Rate Lectures" tab to start providing feedback!
@@ -271,7 +271,7 @@ const RateLecture = () => {
                     {process.env.NODE_ENV === 'development' && (
                         <div className="card mt-4 border-warning">
                             <div className="card-header bg-warning text-dark">
-                                <h6 className="mb-0">🛠️ Debug Information</h6>
+                                <h6 className="mb-0"> Debug Information</h6>
                             </div>
                             <div className="card-body">
                                 <small>
@@ -328,7 +328,7 @@ const RateLectureCard = ({ report, onRate }) => {
                 <div>
                     <h5 className="mb-1">{report.course_name} ({report.course_code})</h5>
                     <small className="text-muted">
-                        👨‍🏫 {report.lecturer_name} | 🏫 {report.class_name} | 📍 {report.venue}
+                         {report.lecturer_name} |  {report.class_name} | 📍 {report.venue}
                     </small>
                 </div>
                 <span className="badge bg-primary">Week {report.week_of_reporting}</span>
@@ -337,19 +337,19 @@ const RateLectureCard = ({ report, onRate }) => {
                 <div className="row">
                     <div className="col-md-8">
                         <div className="mb-3">
-                            <strong>📅 Date:</strong> {new Date(report.date_of_lecture).toLocaleDateString()}
+                            <strong> Date:</strong> {new Date(report.date_of_lecture).toLocaleDateString()}
                         </div>
                         <div className="mb-3">
-                            <strong>⏰ Time:</strong> {report.scheduled_lecture_time}
+                            <strong> Time:</strong> {report.scheduled_lecture_time}
                         </div>
                         <div className="mb-3">
-                            <strong>📚 Topic:</strong> {report.topic_taught}
+                            <strong> Topic:</strong> {report.topic_taught}
                         </div>
                         <div className="mb-3">
-                            <strong>🎯 Learning Outcomes:</strong> {report.learning_outcomes}
+                            <strong> Learning Outcomes:</strong> {report.learning_outcomes}
                         </div>
                         <div className="mb-3">
-                            <strong>👥 Attendance:</strong> {report.actual_students_present} / {report.total_registered_students} students
+                            <strong> Attendance:</strong> {report.actual_students_present} / {report.total_registered_students} students
                         </div>
                     </div>
                     <div className="col-md-4">
@@ -377,11 +377,11 @@ const RateLectureCard = ({ report, onRate }) => {
                 </div>
 
                 <div className="mb-3">
-                    <label className="form-label"><strong>💬 Your Comments (Optional):</strong></label>
+                    <label className="form-label"><strong> Your Comments (Optional):</strong></label>
                     <textarea
                         className="form-control"
                         rows="3"
-                        placeholder="Share your thoughts about this lecture. What did you like? What could be improved?"
+                        placeholder="SRatere your thoughts about this lecture. WRatet did you like? WRatet could be improved?"
                         value={comment}
                         onChange={(e) => setComment(e.target.value)}
                         disabled={submitting}
@@ -406,7 +406,7 @@ const RateLectureCard = ({ report, onRate }) => {
                                 Submitting...
                             </>
                         ) : (
-                            '📤 Submit Rating'
+                            ' Submit Rating'
                         )}
                     </button>
                 </div>
@@ -424,15 +424,15 @@ const RatingCard = ({ rating }) => {
                     <div className="flex-grow-1">
                         <h6 className="mb-1">{rating.course_name} ({rating.course_code})</h6>
                         <p className="mb-1 text-muted">
-                            <strong>👨‍🏫 Lecturer:</strong> {rating.lecturer_name || 'Not specified'}
+                            <strong> Lecturer:</strong> {rating.lecturer_name || 'Not specified'}
                         </p>
                         {rating.topic_taught && (
                             <p className="mb-1">
-                                <strong>📚 Topic:</strong> {rating.topic_taught}
+                                <strong> Topic:</strong> {rating.topic_taught}
                             </p>
                         )}
                         <p className="mb-0">
-                            <strong>📅 Rated on:</strong> {new Date(rating.created_at).toLocaleDateString()}
+                            <strong> Rated on:</strong> {new Date(rating.created_at).toLocaleDateString()}
                         </p>
                     </div>
                     <div className="text-end ms-3">
@@ -453,7 +453,7 @@ const RatingCard = ({ rating }) => {
                 </div>
                 {rating.comment && (
                     <div className="mt-3 p-3 bg-light rounded">
-                        <strong>💬 My Comment:</strong> {rating.comment}
+                        <strong> My Comment:</strong> {rating.comment}
                     </div>
                 )}
             </div>
